@@ -4,7 +4,7 @@
  */
 import { composeStudy, defaultStudyState, sanitizeStudy, addMark, cardFromMark, REVIEW_SESSION } from './study';
 import { blankMemory } from './srs';
-import { dailyReviewIds } from './highlights';
+import { dailyReviewIds, filterMarks, finishCard, openReviewSession } from './highlights';
 import type { StudyModule } from './types';
 
 function assert(condition: boolean, message: string) {
@@ -88,5 +88,31 @@ const many = dailyReviewIds(
   now,
 );
 assert(many.length === REVIEW_SESSION, 'plafond de séance');
+
+const palette = [
+  { id: 'y', docId: 'd', page: 0, text: 'jaune', createdAt: 1 },
+  { id: 'g', docId: 'd', page: 1, text: 'vert', createdAt: 2, color: 'green' as const },
+  { id: 'b', docId: 'd', page: 2, text: 'bleu', createdAt: 3, color: 'blue' as const },
+];
+const before = palette.length;
+const greens = filterMarks(palette, 'green');
+const yellows = filterMarks(palette, 'yellow');
+assert(palette.length === before && palette[0]?.text === 'jaune', 'le filtre ne retire rien du disque');
+assert(greens.length === 1 && greens[0]?.id === 'g', 'filtre vert');
+assert(yellows.length === 1 && yellows[0]?.id === 'y', 'sans couleur = jaune');
+assert(filterMarks(palette, 'all').length === 3, 'toutes les couleurs');
+assert(filterMarks(palette, 'rose').length === 0, 'filtre vide');
+
+const session = openReviewSession(many);
+assert(session.ids.length === 10 && session.opened === 10, 'séance ouverte à 10');
+let left = session;
+for (const id of session.ids) left = finishCard(left, id);
+assert(left.ids.length === 0 && left.opened === 10, 'fin de séance sans nouvelle carte');
+const stillDue = dailyReviewIds(
+  [{ cards: Array.from({ length: 12 }, (_, i) => ({ id: `c${i}` })) }] as unknown as StudyModule[],
+  defaultStudyState(),
+  now,
+);
+assert(stillDue.length === 10, 'les cartes non notées restent dues pour une autre fois');
 
 console.log('highlights checks ok');

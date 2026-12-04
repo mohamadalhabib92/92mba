@@ -1,10 +1,11 @@
 import { router } from 'expo-router';
-import React from 'react';
+import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { BackButton, PageTitle } from '../components/learnChrome';
-import { Body, Button, Card, Muted, Screen } from '../components/ui';
+import { Body, Button, Card, Chip, Muted, Row, Screen } from '../components/ui';
 import { keepMark, promoteMark } from '../learn/actions';
 import { learnText } from '../learn/copy';
+import { filterMarks, type HighlightFilter } from '../learn/highlights';
 import { findDoc } from '../lib/library';
 import { useI18n } from '../lib/i18n';
 import { appStore } from '../lib/store';
@@ -21,7 +22,16 @@ export default function HighlightsScreen() {
   const { lang, dir } = useI18n();
   const state = appStore.useStore();
   const marks = state.study.marks;
+  const [color, setColor] = useState<HighlightFilter>('all');
+  const shown = filterMarks(marks, color);
   const t = (key: Parameters<typeof learnText>[1]) => learnText(lang, key);
+  const filters: { id: HighlightFilter; label: string }[] = [
+    { id: 'all', label: t('colorAll') },
+    { id: 'yellow', label: t('colorYellow') },
+    { id: 'green', label: t('colorGreen') },
+    { id: 'blue', label: t('colorBlue') },
+    { id: 'rose', label: t('colorRose') },
+  ];
   const makeCard = (markId: string) => {
     const mark = state.study.marks.find((item) => item.id === markId);
     if (!mark || mark.cardId) return;
@@ -41,13 +51,25 @@ export default function HighlightsScreen() {
       <BackButton />
       <PageTitle title={t('highlights')} text={t('highlightsLead')} />
       {marks.length ? (
-        <Button label={t('reviewNow')} onPress={() => router.push('/review')} />
+        <>
+          <Row style={{ flexWrap: 'wrap' }}>
+            {filters.map((item) => (
+              <Chip key={item.id} label={item.label} active={color === item.id} onPress={() => setColor(item.id)} />
+            ))}
+          </Row>
+          <Button label={t('reviewNow')} onPress={() => router.push('/review')} />
+        </>
       ) : (
         <Card>
           <Body>{t('highlightsEmpty')}</Body>
         </Card>
       )}
-      {marks.map((mark) => {
+      {marks.length > 0 && shown.length === 0 ? (
+        <Card>
+          <Body>{t('filterEmpty')}</Body>
+        </Card>
+      ) : null}
+      {shown.map((mark) => {
         const color = (mark.color ?? 'yellow') as HighlightName;
         const swatch = highlightColors[color] ?? highlightColors.yellow;
         const doc = findDoc(mark.docId, state.userDocs);

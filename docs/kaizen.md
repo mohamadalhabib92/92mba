@@ -33,3 +33,25 @@ Fichiers : `src/learn/copy.ts`, `src/app/doc/[id].tsx`, `src/app/highlights.tsx`
 ### Tests
 
 `npx tsc --noEmit`. `npm test`, dont `src/learn/highlights.check.ts` : couleur gardée, couleur inconnue, pas de doublon, champ inconnu du disque conservé, carte unique, file du jour plafonnée avec le surlignage devant.
+
+## 2026-12-04 — filtre et séance fermée
+
+### 1. Filtre de couleur sur Surlignages
+
+Avant : la liste montrait tous les passages, sans moyen de n’en voir qu’une couleur.
+
+Après : puces Toutes, Jaune, Vert, Bleu, Rose. Un passage sans couleur reste jaune. Le filtre n’efface rien.
+
+Fichiers : `src/learn/highlights.ts`, `src/app/highlights.tsx`, `src/learn/copy.ts`.
+
+### 2. Séance du jour fermée à dix
+
+Avant : la file était coupée à 10, mais chaque carte notée laissait entrer la suivante. La séance ne se terminait pas tant qu’il restait des cartes dues.
+
+Après : la séance est figée à l’ouverture, dix cartes au plus. À la dernière, un écran calme : « C’est assez pour aujourd’hui. » Les cartes non prises restent dues pour une autre fois. Aucune clé de stockage ne change.
+
+Fichiers : `src/learn/highlights.ts`, `src/app/review.tsx`, `src/learn/copy.ts`.
+
+### Tests
+
+`npm run typecheck`. `npm test`, dont le filtre (vert, jaune implicite, liste d’origine intacte) et la séance qui se vide sans recruter une onzième carte.
