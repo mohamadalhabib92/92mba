@@ -23,8 +23,8 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - name: expo export
-        run: npx expo export --platform web
+      - name: export web, PWA et site
+        run: npm run export:web
         env:
           EXPO_NO_TELEMETRY: '1'
           EXPO_NO_CAPABILITY_SYNC: '1'

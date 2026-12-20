@@ -41,6 +41,7 @@ Icônes : `python3 scripts/make-icons.py "#1B2A4A" "#FFFFFF" "92" "#C9A227"`.
 2. `git remote add origin git@github.com:<vous>/92mba.git && git push -u origin main`
 3. Dans *Settings → Pages*, choisissez **Source : GitHub Actions**. Le workflow `.github/workflows/pages.yml` construit et déploie.
 4. L'app sera disponible sur `https://<vous>.github.io/92mba/` et installable (« Ajouter à l'écran d'accueil »).
+5. Le site produit est sur `/92mba/site/` (FR) et `/92mba/site/en/` (EN). Les pages légales restent `/privacy/` et `/support/`, avec `/terms/`, `/en/privacy/`, `/en/support/` et `/en/terms/`. `npm run export:web` construit la PWA, copie les polices du site et vérifie les liens relatifs.
 
 Si vous changez le nom du dépôt, modifiez aussi `experiments.baseUrl`.
 
