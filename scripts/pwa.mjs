@@ -74,7 +74,11 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return;
   if (req.headers.has('range')) return; // laisser le navigateur gérer le streaming audio partiel
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).catch(() => caches.match(BASE + '/index.html').then((r) => r || caches.match(BASE + '/'))));
+    e.respondWith(
+      fetch(req).catch(() =>
+        caches.match(req).then((hit) => hit || caches.match(BASE + '/index.html').then((r) => r || caches.match(BASE + '/'))),
+      ),
+    );
     return;
   }
   e.respondWith(

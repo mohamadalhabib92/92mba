@@ -8,7 +8,7 @@ import { FOCUS_CHOICES, setComfort } from '../../learn/actions';
 import { learnText } from '../../learn/copy';
 import { useI18n } from '../../lib/i18n';
 import { FEATURE_AI } from '../../lib/features';
-import { PRIVACY_URL, SUPPORT_URL, supportEmail } from '../../lib/links';
+import { PRIVACY_URL, SUPPORT_URL, TERMS_URL, supportEmail } from '../../lib/links';
 import { utf8ByteLength } from '../../lib/sha256';
 import { appStore } from '../../lib/store';
 import { LANGS } from '../../i18n/strings';
@@ -131,6 +131,12 @@ export default function Settings() {
           label={t('support')}
           icon={<Ionicons name="help-circle-outline" size={16} color={theme.palette.primary} />}
           onPress={() => Linking.openURL(supportEmail() ? `mailto:${supportEmail()}` : SUPPORT_URL).catch(() => undefined)}
+        />
+        <Button
+          variant="ghost"
+          label={t('terms')}
+          icon={<Ionicons name="document-text-outline" size={16} color={theme.palette.primary} />}
+          onPress={() => Linking.openURL(TERMS_URL).catch(() => undefined)}
         />
       </Card>
       <Card>

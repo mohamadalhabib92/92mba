@@ -18,9 +18,9 @@ Aucune branche ouverte n'a été supprimée. Rien n'est envoyé à App Store Con
 
 1. `npm run typecheck` (`tsc --noEmit`)
 2. `npm test`
-3. `npx expo export --platform web`
+3. `npx expo export --platform web`, puis `scripts/pwa.mjs`, `scripts/site.mjs` et `scripts/site.check.mjs` via `npm run export:web`
 
-Le workflow Pages (`.github/workflows/pages.yml`) ne part que sur `main`.
+Le workflow Pages (`.github/workflows/pages.yml`) ne part que sur `main`. Il construit aussi le site `/site/` et les pages légales, sans changer l'URL de la PWA.
 
 ## TestFlight — iPhone, iPad et Mac
 

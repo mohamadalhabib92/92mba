@@ -41,7 +41,8 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "test": "tsx src/lib/passe1.check.ts && tsx src/lib/preservation.check.ts && tsx src/learn/srs.check.ts && tsx src/learn/study.check.ts && tsx src/learn/highlights.check.ts && tsx src/theme/glass.check.ts && tsx src/lib/stage.check.ts && node scripts/passe1-scan.mjs && node scripts/tv.check.mjs && node scripts/mac.check.mjs",
-    "export:web": "expo export -p web && node scripts/pwa.mjs",
+    "export:web": "expo export -p web && node scripts/site.mjs && node scripts/pwa.mjs && node scripts/site.check.mjs",
+    "site:check": "node scripts/site.check.mjs",
     "icons": "python3 scripts/make-icons.py"
   },
   "private": true
